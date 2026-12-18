@@ -228,3 +228,13 @@ body { font-size: 16.5px; line-height: 1.68; }
 /* quick PDF button */
 .pdf-btn { border-radius: 3px; font-family: var(--mono); font-weight: 500; font-size: .72rem; }
 .pdf-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+/* slim buttons (hero links and CV download) */
+.hero__links { gap: .45rem; }
+.btn {
+  padding: .3rem .72rem;
+  font-size: .8rem;
+  line-height: 1.5;
+}
+.btn--icon { gap: .4rem; }
+.btn__icon { width: .95em; height: .95em; }
