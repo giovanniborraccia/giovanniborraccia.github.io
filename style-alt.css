@@ -1,0 +1,230 @@
+/* =====================================================================
+   SITE THEME — loaded AFTER style.css and overrides it (live since Dec 2026).
+   Same page structure; only colours, type and small details change.
+   Palette: navy ink on warm stone, copper accent.
+   Type: IBM Plex Serif (headings), Plex Sans (text), Plex Mono (labels).
+   The Plex fonts are loaded by the <link> in index.html.
+   To go back to the previous look, remove the line in index.html that
+   loads style-alt.css and restore the Fraunces/Inter font link (git history).
+   ===================================================================== */
+
+:root {
+  --bg:        #F6F4EF;   /* warm stone */
+  --bg-alt:    #EEEAE1;
+  --surface:   #FFFFFF;
+  --ink:       #14253D;   /* navy ink */
+  --ink-soft:  #47505D;
+  --ink-faint: #858B93;
+  --gold:      #B4562A;   /* copper accent (variable name kept from style.css) */
+  --gold-deep: #8F3F1A;
+  --line:      #DCD5C7;
+  --line-soft: #E7E1D5;
+
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --sans:  "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono:  "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --shadow: 0 1px 2px rgba(20,37,61,.06), 0 8px 24px rgba(20,37,61,.06);
+}
+
+[data-theme="dark"] {
+  --bg:        #0F1724;   /* navy black */
+  --bg-alt:    #152033;
+  --surface:   #152033;
+  --ink:       #EDEFF2;
+  --ink-soft:  #AAB3C0;
+  --ink-faint: #6F7A8B;
+  --gold:      #E08A5A;
+  --gold-deep: #F0A577;
+  --line:      #253349;
+  --line-soft: #1C283B;
+}
+
+body { font-size: 16.5px; line-height: 1.68; }
+
+/* ------------------------------ nav --------------------------------- */
+.nav { border-bottom-color: var(--line); }
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-weight: 600;
+}
+.nav__brand::before {               /* small monogram */
+  content: "GB";
+  display: inline-grid;
+  place-items: center;
+  width: 30px; height: 30px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.nav__links a {
+  font-family: var(--mono);
+  font-size: .74rem;
+  letter-spacing: .06em;
+}
+.nav__links a::after { height: 1px; background: var(--gold); }
+.theme-toggle { border-radius: 3px; }
+
+/* ------------------------------ hero -------------------------------- */
+.hero { position: relative; isolation: isolate; }
+.hero::before {                     /* faint grid behind the hero, fading out downwards */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+.hero__eyebrow {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: .76rem;
+  letter-spacing: .14em;
+  color: var(--gold);
+}
+.hero__eyebrow::before { background: var(--gold); height: 1px; }
+.hero__name {
+  font-weight: 600;
+  font-size: clamp(2.4rem, 5.6vw, 3.7rem);
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.hero__tagline strong {
+  font-weight: 600;
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--gold) 20%, transparent) 62%);
+}
+.hero__tagline a { text-decoration-color: var(--gold); text-decoration-thickness: 1px; }
+
+/* photo: square corners and an offset copper frame */
+.hero__figure { position: relative; }
+.hero__figure img {
+  position: relative;
+  z-index: 1;
+  border-radius: 2px;
+  box-shadow: none;
+}
+.hero__figure::after {
+  content: "";
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border: 1px solid var(--gold);
+  z-index: 0;
+}
+
+/* buttons */
+.btn { border-radius: 3px; border-color: var(--line); }
+.btn:hover { border-color: var(--ink); transform: none; }
+.btn--primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn--primary:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+/* ------------------------- announcement ----------------------------- */
+.announce__inner {
+  border: none;
+  border-left: 3px solid var(--gold);
+  border-radius: 0;
+  background: var(--bg-alt);
+}
+.announce__dot {
+  border-radius: 0;
+  width: 7px; height: 7px;
+  box-shadow: none;
+  animation: alt-blink 2.4s ease-in-out infinite;
+}
+@keyframes alt-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .announce__dot { animation: none; } }
+
+/* ---------------------------- sections ------------------------------ */
+.section { border-top: none; }
+.section__head { align-items: center; gap: 1rem; }
+.section__head::after {                     /* rule running to the right */
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.section__num {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: .8rem;
+  color: var(--gold);
+  letter-spacing: .04em;
+}
+.section__title { font-weight: 600; letter-spacing: -.015em; }
+.subhead {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: .74rem;
+  letter-spacing: .12em;
+  color: var(--ink-soft);
+}
+
+/* ----------------------------- papers ------------------------------- */
+.paper--featured {
+  background: var(--surface);
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+}
+.paper--featured::before { top: 0; bottom: 0; width: 3px; border-radius: 0; }
+.paper__flag {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  color: var(--gold);
+}
+.paper__title { font-weight: 600; font-size: 1.22rem; letter-spacing: -.01em; }
+.paper__summary:hover .paper__title { color: var(--gold-deep); }
+.paper__chevron { border-width: 1.5px; }
+.paper__cue { text-decoration-color: var(--gold); }
+
+.link-pill {
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: .74rem;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+.link-pill:hover { border-color: var(--gold); color: var(--gold-deep); }
+
+/* ---------------------------- timeline ------------------------------ */
+.timeline__date {
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 400;
+  letter-spacing: .02em;
+}
+.timeline__note { color: var(--gold-deep); font-weight: 500; }
+.timeline__note a { color: inherit; text-underline-offset: 2px; }
+.skills__label { font-family: var(--mono); font-weight: 500; font-size: .74rem; color: var(--ink); }
+
+/* ---------------------------- publications -------------------------- */
+.pubs__item::before {
+  content: counter(pub, decimal-leading-zero);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: .78rem;
+  top: 1.3rem;
+}
+.pubs__title { font-family: var(--serif); font-weight: 600; }
+
+/* ----------------------------- contact ------------------------------ */
+.contact__label { font-family: var(--mono); font-weight: 500; color: var(--gold); }
+
+/* -------------------------- rail and footer ------------------------- */
+.rail a.is-active::before, .rail a:hover::before { background: var(--gold); }
+.rail a::after { font-family: var(--mono); }
+.footer { font-family: var(--mono); font-size: .76rem; }
+
+/* quick PDF button */
+.pdf-btn { border-radius: 3px; font-family: var(--mono); font-weight: 500; font-size: .72rem; }
+.pdf-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }

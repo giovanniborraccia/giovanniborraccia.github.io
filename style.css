@@ -187,6 +187,10 @@ img { max-width: 100%; }
 .btn:hover { border-color: var(--gold); transform: translateY(-1px); }
 .btn--primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn--primary:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff; }
+.btn--icon { display: inline-flex; align-items: center; gap: .5rem; }
+.btn__icon { width: 1.05em; height: 1.05em; flex: none; fill: currentColor; }
+.btn__icon--linkedin { fill: #0A66C2; }   /* LinkedIn brand blue */
+[data-theme="dark"] .btn__icon--linkedin { fill: #4D9FEA; }
 
 /* --------------------------- announcement ---------------------------- */
 .announce {
@@ -528,3 +532,26 @@ img { max-width: 100%; }
   .reveal { opacity: 0; transform: translateY(14px); }
   .reveal.is-visible { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
 }
+
+/* quick PDF button on the paper title row (opens the PDF without expanding the abstract) */
+.pdf-btn {
+  flex: none;
+  margin-left: auto;
+  margin-top: .15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .32rem .7rem;
+  font-family: var(--sans);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  transition: background .2s, border-color .2s;
+}
+.pdf-btn:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff; }
+.pdf-btn svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }

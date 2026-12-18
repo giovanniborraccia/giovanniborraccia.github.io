@@ -1,11 +1,12 @@
 # Personal website — Giovanni Borraccia
 
-Single-page academic site (plain HTML/CSS/JS, no build step). Palette: Oxford blue & muted gold, with a dark-mode toggle.
+Single-page academic site (plain HTML/CSS/JS, no build step). Navy and copper theme (style-alt.css, layered over style.css), with a dark-mode toggle.
 
 ## Files
 ```
 index.html      all content + section structure
-style.css       design system (colours are CSS variables at the top)
+style.css       base layout and components
+style-alt.css   theme: colours, fonts and details (overrides style.css)
 script.js       dark mode, footer year, scroll reveals
 assets/         CV_Giovanni_Borraccia.pdf (linked from the site)
 ```
