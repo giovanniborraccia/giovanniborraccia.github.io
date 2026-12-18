@@ -230,7 +230,7 @@ body { font-size: 16.5px; line-height: 1.68; }
 .pdf-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
 
 /* slim buttons (hero links and CV download) */
-.hero__links { gap: .45rem; }
+.hero__links { gap: .45rem; align-items: center; }
 .btn {
   padding: .3rem .72rem;
   font-size: .8rem;
