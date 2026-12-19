@@ -555,3 +555,9 @@ img { max-width: 100%; }
 }
 .pdf-btn:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff; }
 .pdf-btn svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+
+/* -------------------------------- news ------------------------------- */
+.news .timeline__item { padding: .85rem 0; }
+.news__text { margin: 0; color: var(--ink-soft); line-height: 1.6; }
+.news__text a { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 2px; }
+.news__text a:hover { color: var(--gold-deep); }

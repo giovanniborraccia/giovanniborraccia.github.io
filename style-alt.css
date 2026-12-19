@@ -238,3 +238,18 @@ body { font-size: 16.5px; line-height: 1.68; }
 }
 .btn--icon { gap: .4rem; }
 .btn__icon { width: .95em; height: .95em; }
+
+/* narrow screens: nav links scroll sideways instead of pushing the toggle off-screen */
+@media (max-width: 820px) {
+  .nav__brand { flex: none; margin-right: .4rem; }
+  .nav__links {
+    flex: 1 1 auto; min-width: 0;
+    overflow-x: auto; scrollbar-width: none;
+    padding: 6px 0; margin: -6px 0;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+            mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__links a { flex: none; }
+  .theme-toggle { flex: none; }
+}
