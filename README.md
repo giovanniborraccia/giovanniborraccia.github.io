@@ -1,14 +1,16 @@
 # Personal website — Giovanni Borraccia
 
-Single-page academic site (plain HTML/CSS/JS, no build step). Navy and copper theme (style-alt.css, layered over style.css), with a dark-mode toggle.
+Single-page academic site (plain HTML/CSS/JS, no build step). Dark-sidebar theme with landscape section banners (style-v2.css, layered over style.css), with a dark-mode toggle.
 
 ## Files
 ```
 index.html      all content + section structure
 style.css       base layout and components
-style-alt.css   theme: colours, fonts and details (overrides style.css)
+style-v2.css    theme: sidebar, banners, colours, fonts (overrides style.css)
+style-alt.css   previous navy-and-copper theme (not linked; kept for reference)
 script.js       dark mode, footer year, scroll reveals
-assets/         CV_Giovanni_Borraccia.pdf (linked from the site)
+assets/         CV, papers, photo, logos; banners/ (section photos); icons/ + favicon.svg (GB logo)
+favicon.ico     GB logo for browsers that request /favicon.ico
 ```
 
 ## Before you publish — fill in the placeholders
