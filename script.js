@@ -4,6 +4,7 @@
    2. Current year in the footer
    3. Gentle reveal-on-scroll for sections
    4. Guard against clicking unfinished "#" placeholder links
+   5. Margin chart drawn as the page scrolls
    ------------------------------------------------------------------- */
 
 (function () {
@@ -84,4 +85,47 @@
       console.warn("Placeholder link not set yet: " + what);
     });
   });
+
+  /* ---------- 5. Margin chart drawn with scroll ---------- */
+  // The chart's time axis runs top to bottom, so "drawing" it means revealing
+  // it from the top down. How far down = how far the page has been scrolled
+  // (0 at the top, 1 at the bottom). Scrolling back up hides it again.
+  var chart = document.querySelector(".mchart");
+  if (chart) {
+    var mask = chart.querySelector(".mchart__mask");     // clipping rectangle in the SVG
+    var line = chart.querySelector(".mchart__line");
+    var svg  = chart.querySelector("svg");
+    var tip  = chart.querySelector(".mchart__tip");      // dot + year label at the pen tip
+    var now  = chart.querySelector(".mchart__now");
+    var startYear = parseInt(chart.getAttribute("data-start"), 10);   // series starts in January
+
+    // The path's points as [x, y] pairs in the SVG's 100 x 1000 coordinate box, one per month.
+    var pts = line.getAttribute("d").replace(/[ML]/g, " ").trim().split(/\s+/).map(function (s) {
+      var xy = s.split(",");
+      return [parseFloat(xy[0]), parseFloat(xy[1])];
+    });
+
+    var ticking = false;
+    function draw() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = reduced || max <= 0 ? 1 : Math.min(1, Math.max(0, window.scrollY / max));
+      mask.setAttribute("height", String(p * 1000 + 10));          // the rect starts at y = -10
+      var i = Math.round(p * (pts.length - 1));                    // newest month drawn
+      var box = svg.getBoundingClientRect();
+      var x = pts[i][0] / 100 * box.width;
+      var y = pts[i][1] / 1000 * box.height;
+      tip.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+      now.textContent = startYear + Math.floor(i / 12);
+      tip.classList.toggle("is-start", i < 12);
+    }
+    function request() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(draw); }
+    }
+
+    chart.classList.add("is-live");   // CSS: show the pen tip, hide the static end label
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    draw();
+  }
 })();

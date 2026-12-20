@@ -58,6 +58,7 @@ body { font-size: 16px; line-height: 1.6; }
   padding: 64px 40px 32px 44px;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
   z-index: 60;
 }
 .side__name {
@@ -67,18 +68,46 @@ body { font-size: 16px; line-height: 1.6; }
   letter-spacing: .01em;
   color: var(--side-ink);
   text-decoration: none;
-  margin-bottom: 64px;
+  margin-bottom: 0;
+}
+.side__role {                               /* subtitle under the name */
+  position: relative; margin: 20px 0 0; padding-top: 16px;
+  font-size: .8rem; line-height: 1.6; letter-spacing: .02em;
+  color: rgba(255,255,255,.6);
+}
+.side__role::before {                       /* short accent rule */
+  content: ""; position: absolute; top: 0; left: 0; width: 28px; height: 2px; background: var(--side-active);
 }
 /* the nav reuses the scroll-spy hook (.rail) — reset the base rail look */
 .side .rail {
   position: static; transform: none; display: flex;
-  flex-direction: column; gap: 1.15rem;
+  flex-direction: column; gap: 0;
+  margin-top: 44px; border-top: 1px solid rgba(255,255,255,.09);
 }
-.side .rail a { height: auto; display: block; color: var(--side-ink); font-size: .97rem; text-decoration: none; transition: color .2s; }
+.side .rail a {
+  position: relative; height: auto; display: block; padding: .6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+  color: var(--side-ink); font-size: .95rem; text-decoration: none; transition: color .2s;
+}
 .side .rail a::before, .side .rail a::after { content: none; }
 .side .rail a:hover, .side .rail a.is-active { color: var(--side-active); }
+.side .rail a.is-active::before {           /* edge marker for the current section */
+  content: ""; position: absolute; left: -44px; top: .55rem; bottom: .55rem;
+  width: 3px; height: auto; opacity: 1; border-radius: 0; background: var(--side-active);
+}
+.side__foot {                               /* quick links + theme toggle, pinned to the bottom */
+  margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.09);
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 16px;
+}
+.side__foot::after { content: ""; flex-basis: 100%; order: 1; }   /* line break before the toggle */
+.side__foot a {
+  font-size: .82rem; letter-spacing: .02em;
+  color: rgba(255,255,255,.65); text-decoration: none; transition: color .2s;
+}
+.side__foot a:hover { color: var(--side-active); }
+.side__foot .theme-toggle { order: 2; }
 .side .theme-toggle {
-  margin-top: auto;
+  margin-top: 0;
   background: transparent;
   border-color: rgba(255,255,255,.25);
   color: rgba(255,255,255,.75);
@@ -261,6 +290,12 @@ main, .footer { margin-left: var(--side-w); }
   .side .rail::-webkit-scrollbar { display: none; }
   .side .rail a { flex: none; font-size: .88rem; }
   .side .theme-toggle { margin: 0; flex: none; }
+  .side { overflow: visible; }
+  .side__role, .side__foot a, .side__foot::after { display: none; }
+  .side__foot { margin: 0; padding: 0; border: 0; flex: none; }
+  .side .rail { margin-top: 0; border-top: 0; }
+  .side .rail a { padding: 0; border-bottom: 0; }
+  .side .rail a.is-active::before { content: none; }
   main, .footer { margin-left: 0; }
   section[id] { scroll-margin-top: 60px; }
 }
@@ -277,7 +312,7 @@ main, .footer { margin-left: var(--side-w); }
 }
 @media (max-width: 420px) {
   .side .rail { display: none; }
-  .side .theme-toggle { margin-left: auto; }
+  .side__foot { margin-left: auto; }
 }
 
 /* ------------------------- About: meme aside ------------------------- */
@@ -308,4 +343,11 @@ main, .footer { margin-left: var(--side-w); }
   .mchart__yr--bot { bottom: -1.5em; }
   .mchart__cap  { position: absolute; top: calc(100% + 2.6em); left: 0; width: 150px; font-style: italic; }
 }
+/* pen tip: a dot at the newest drawn month, labelled with its year (positioned by script.js) */
+.mchart__tip { display: none; position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.mchart.is-live .mchart__tip { display: block; }
+.mchart.is-live .mchart__yr--bot { display: none; }
+.mchart__dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); opacity: .75; }
+.mchart__now { position: absolute; left: 9px; top: -.75em; font-style: italic; white-space: nowrap; }
+.mchart__tip.is-start .mchart__now { visibility: hidden; }   /* "1978" is already labelled at the top */
 @media print { .mchart { display: none; } }
