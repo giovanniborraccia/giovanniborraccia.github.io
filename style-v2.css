@@ -279,3 +279,12 @@ main, .footer { margin-left: var(--side-w); }
   .side .rail { display: none; }
   .side .theme-toggle { margin-left: auto; }
 }
+
+/* ------------------------- About: meme aside ------------------------- */
+#about .section__body { display: flow-root; }          /* contain the float */
+.about__meme { float: right; width: 240px; margin: .3rem 0 1rem 2rem; }
+.about__meme img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.about__meme figcaption { margin-top: .45rem; font-size: .8rem; font-style: italic; color: var(--ink-faint); text-align: center; }
+@media (max-width: 720px) {
+  .about__meme { float: none; margin: 0 auto 1.4rem; }
+}
