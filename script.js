@@ -87,31 +87,34 @@
   });
 
   /* ---------- 5. Margin chart drawn with scroll ---------- */
-  // The chart's time axis runs top to bottom, so "drawing" it means revealing
-  // it from the top down. How far down = how far the page has been scrolled
-  // (0 at the top, 1 at the bottom). Scrolling back up hides it again.
+  // The chart's time axis runs top to bottom. The line is redrawn up to the
+  // month that matches how far the page has been scrolled (0 at the top,
+  // 1 at the bottom), so it grows as you scroll down and shrinks as you go up.
   var chart = document.querySelector(".mchart");
   if (chart) {
-    var mask = chart.querySelector(".mchart__mask");     // clipping rectangle in the SVG
     var line = chart.querySelector(".mchart__line");
     var svg  = chart.querySelector("svg");
     var tip  = chart.querySelector(".mchart__tip");      // dot + year label at the pen tip
     var now  = chart.querySelector(".mchart__now");
     var startYear = parseInt(chart.getAttribute("data-start"), 10);   // series starts in January
 
-    // The path's points as [x, y] pairs in the SVG's 100 x 1000 coordinate box, one per month.
-    var pts = line.getAttribute("d").replace(/[ML]/g, " ").trim().split(/\s+/).map(function (s) {
+    // The path's points ("x,y" in the SVG's 100 x 1000 box), one per month.
+    var tokens = line.getAttribute("d").replace(/[ML]/g, " ").trim().split(/\s+/);
+    var pts = tokens.map(function (s) {
       var xy = s.split(",");
       return [parseFloat(xy[0]), parseFloat(xy[1])];
     });
 
-    var ticking = false;
+    var ticking = false, shown = -1;
     function draw() {
       ticking = false;
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var p = reduced || max <= 0 ? 1 : Math.min(1, Math.max(0, window.scrollY / max));
-      mask.setAttribute("height", String(p * 1000 + 10));          // the rect starts at y = -10
       var i = Math.round(p * (pts.length - 1));                    // newest month drawn
+      if (i !== shown) {                                           // redraw the path only when the month changes
+        line.setAttribute("d", "M" + tokens[0] + (i > 0 ? " L" + tokens.slice(1, i + 1).join(" ") : ""));
+        shown = i;
+      }
       var box = svg.getBoundingClientRect();
       var x = pts[i][0] / 100 * box.width;
       var y = pts[i][1] / 1000 * box.height;
