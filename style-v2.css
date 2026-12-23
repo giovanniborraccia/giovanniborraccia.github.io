@@ -326,13 +326,15 @@ main, .footer { margin-left: var(--side-w); }
 
 /* ------------------- margin chart (wide screens only) ------------------- */
 /* Michigan 1-year-ahead expected inflation as a hairline in the right margin.
-   Hidden below 1700px, where the side margins are too narrow for it. */
+   Hidden below 1480px, where the side margins are too narrow for it. */
 .mchart { display: none; }
-@media (min-width: 1700px) {
+@media (min-width: 1480px) {
   .mchart {
+    --mgap: calc((100vw - var(--side-w) - var(--maxw)) / 2);          /* width of the right margin */
+    --mw: clamp(90px, calc(var(--mgap) - 70px), 120px);              /* chart width: 120px, narrower on laptops */
     display: block; position: fixed; z-index: -1; margin: 0;
-    top: 13vh; height: 68vh; width: 120px;
-    right: calc((100vw - var(--side-w) - var(--maxw)) / 4 - 60px);   /* centred in the right margin */
+    top: 13vh; height: 68vh; width: var(--mw);
+    right: calc((var(--mgap) - var(--mw)) / 2);                      /* centred in the right margin */
     font-size: 10.5px; line-height: 1.35; color: var(--ink-faint);
   }
   .mchart svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -341,7 +343,8 @@ main, .footer { margin-left: var(--side-w); }
   .mchart__yr   { position: absolute; left: 0; font-style: italic; }
   .mchart__yr--top { top: -1.5em; }
   .mchart__yr--bot { bottom: -1.5em; }
-  .mchart__cap  { position: absolute; top: calc(100% + 2.6em); left: 0; width: 150px; font-style: italic; }
+  .mchart__cap  { position: absolute; top: calc(100% + 2.6em); left: 0; font-style: italic;
+                  width: min(150px, calc((var(--mgap) + var(--mw)) / 2 - 16px)); }   /* stays inside the window */
 }
 /* pen tip: a dot at the newest drawn month, labelled with its year (positioned by script.js) */
 .mchart__tip { display: none; position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
