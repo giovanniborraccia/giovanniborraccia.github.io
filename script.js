@@ -89,10 +89,15 @@
   /* ---------- 5. Margin chart drawn with scroll ---------- */
   // The chart's time axis runs top to bottom. The line is redrawn up to the
   // month that matches how far the page has been scrolled (0 at the top,
-  // 1 at the bottom), so it grows as you scroll down and shrinks as you go up.
+  // 1 at the bottom), so it grows as you scroll down and shrinks as you go up;
+  // a faint copy of the full series stays underneath.
   var chart = document.querySelector(".mchart");
   if (chart) {
     var line = chart.querySelector(".mchart__line");
+    // A faint copy of the full series stays underneath, so the chart is never empty.
+    var track = line.cloneNode(false);
+    track.setAttribute("class", "mchart__track");
+    line.parentNode.insertBefore(track, line);
     var svg  = chart.querySelector("svg");
     var tip  = chart.querySelector(".mchart__tip");      // dot + year label at the pen tip
     var now  = chart.querySelector(".mchart__now");
@@ -121,6 +126,7 @@
       tip.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
       now.textContent = startYear + Math.floor(i / 12);
       tip.classList.toggle("is-start", i < 12);
+      tip.classList.toggle("is-right", pts[i][0] > 60);         // keep the year label inside the window
     }
     function request() {
       if (!ticking) { ticking = true; window.requestAnimationFrame(draw); }

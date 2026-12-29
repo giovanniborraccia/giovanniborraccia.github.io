@@ -326,25 +326,29 @@ main, .footer { margin-left: var(--side-w); }
 
 /* ------------------- margin chart (wide screens only) ------------------- */
 /* Michigan 1-year-ahead expected inflation as a hairline in the right margin.
-   Hidden below 1480px, where the side margins are too narrow for it. */
+   Hidden below 1360px, where the side margins are too narrow for it. */
 .mchart { display: none; }
-@media (min-width: 1480px) {
+@media (min-width: 1360px) {
   .mchart {
     --mgap: calc((100vw - var(--side-w) - var(--maxw)) / 2);          /* width of the right margin */
-    --mw: clamp(90px, calc(var(--mgap) - 70px), 120px);              /* chart width: 120px, narrower on laptops */
-    display: block; position: fixed; z-index: -1; margin: 0;
+    --mw: clamp(80px, calc(var(--mgap) - 70px), 120px);              /* chart width: 120px, narrower on laptops */
+    display: block; position: fixed; z-index: 1; pointer-events: none; margin: 0;   /* above the full-width section banners */
     top: 13vh; height: 68vh; width: var(--mw);
     right: calc((var(--mgap) - var(--mw)) / 2);                      /* centred in the right margin */
     font-size: 10.5px; line-height: 1.35; color: var(--ink-faint);
   }
   .mchart svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .mchart__line { fill: none; stroke: var(--blue); stroke-width: 1.1; opacity: .38; }
+  .mchart__line  { fill: none; stroke: var(--blue); stroke-width: 1.1; opacity: .38; }
+  .mchart__track { fill: none; stroke: var(--blue); stroke-width: 1.1; opacity: .12; }   /* full series, always visible */
   .mchart__ref  { stroke: var(--ink-faint); stroke-width: .8; stroke-dasharray: 2 4; opacity: .45; }
   .mchart__yr   { position: absolute; left: 0; font-style: italic; }
   .mchart__yr--top { top: -1.5em; }
   .mchart__yr--bot { bottom: -1.5em; }
   .mchart__cap  { position: absolute; top: calc(100% + 2.6em); left: 0; font-style: italic;
                   width: min(150px, calc((var(--mgap) + var(--mw)) / 2 - 16px)); }   /* stays inside the window */
+}
+@media (min-width: 1360px) and (max-width: 1479px) {
+  .mchart { height: 62vh; }   /* narrow margin: the caption wraps onto more lines, so leave it room below */
 }
 /* pen tip: a dot at the newest drawn month, labelled with its year (positioned by script.js) */
 .mchart__tip { display: none; position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
@@ -353,4 +357,5 @@ main, .footer { margin-left: var(--side-w); }
 .mchart__dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); opacity: .75; }
 .mchart__now { position: absolute; left: 9px; top: -.75em; font-style: italic; white-space: nowrap; }
 .mchart__tip.is-start .mchart__now { visibility: hidden; }   /* "1978" is already labelled at the top */
+.mchart__tip.is-right .mchart__now { left: auto; right: 9px; }   /* near the right edge: label on the left of the dot */
 @media print { .mchart { display: none; } }
